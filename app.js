@@ -6,17 +6,31 @@
 
   var MODES = {
     e2s: { btn: btnE, from: 'en', to: 'es', label: 'E2S', sub: 'English → Español', lang: 'en', spell: 'en-US',
-           rec: ['en-US'], micLabel: '🎤 Listen in English', listenMsg: 'Listening… speak English', origLabel: 'English heard', ph: 'English… tap the keyboard mic to speak', prompt: 'Type or speak English…\nEscriba o hable inglés…' },
+           rec: ['en-US'], micLabel: '🎤 Listen', listenMsg: 'Listening… speak English', origLabel: 'Heard', ph: 'Type or use the keyboard mic', prompt: 'Speak or type in English' },
     s2e: { btn: btnS, from: 'es', to: 'en', label: 'S2E', sub: 'Español → English', lang: 'es', spell: 'es-US',
-           rec: ['es-US', 'es-MX'], micLabel: '🎤 Escuchar / Listen in Spanish', listenMsg: 'Escuchando… hable español', origLabel: 'Español oído', ph: 'Español… toque el micrófono del teclado', prompt: 'Escriba o hable español…\nType or speak Spanish…' }
+           rec: ['es-US', 'es-MX'], micLabel: '🎤 Escuchar', listenMsg: 'Escuchando… hable español', origLabel: 'Oído', ph: 'Escriba o use el micrófono del teclado', prompt: 'Hable o escriba en español' }
   };
   var PAUSE_MS = 2500;        // auto-translate after this many ms of NO input; every keystroke / dictation chunk restarts it
 
   var mode = null;            // active mode key, or null before first tap
   var translateSeq = 0;
   var pauseTimer = null;
-  var lastOut = null;         // {text, lang} of the translation currently shown in the big output
+  var lastOut = null;         // {text, lang} of the translation currently shown; change only via setLastOut()
   var lastDone = null;        // {mode, text} last successfully requested, avoids duplicate translations
+
+  var KB_TIP = 'Tip: tap 🌐 to use the Spanish keyboard mic';
+  function kbTip(on) { hintEl.textContent = on ? KB_TIP : ''; }
+  function kbTipOnce() {
+    var seen = false;
+    try { seen = localStorage.getItem('kbTipSeen') === '1'; localStorage.setItem('kbTipSeen', '1'); } catch (e) {}
+    if (!seen) kbTip(true);
+  }
+
+  function setLastOut(v) {
+    lastOut = v;
+    var t = document.getElementById('tts');
+    if (t) t.classList.toggle('idle', !v);   // Speak looks dimmed until there is something to read
+  }
 
   function setBtn(key, on) {
     MODES[key].btn.classList.toggle('on', on);
@@ -36,15 +50,19 @@
     if (!cls) fit();
   }
   function fit() {
-    // largest font that fits the translation box
-    var lo = 24, hi = 140, best = 24;
+    // largest font that fits the card without breaking words mid-word
+    var lo = 24, hi = 96, best = 24;
     var maxH = trBox.clientHeight - 4;
+    trEl.style.overflowWrap = 'normal';
+    trEl.style.wordBreak = 'normal';
     while (lo <= hi) {
       var mid = (lo + hi) >> 1;
       trEl.style.fontSize = mid + 'px';
-      if (trEl.scrollHeight <= maxH) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+      if (trEl.scrollHeight <= maxH && trEl.scrollWidth <= trEl.clientWidth + 1) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
     }
     trEl.style.fontSize = best + 'px';
+    trEl.style.overflowWrap = '';     // very long single words may still wrap at the minimum size
+    trEl.style.wordBreak = '';
   }
   function showError(msg) { trEl.style.fontSize = ''; showTr(msg, 'err'); }
 
@@ -105,15 +123,16 @@
   function doTranslate(key, text) {
     var m = MODES[key], seq = ++translateSeq;
     lastDone = { mode: key, text: text };
-    lastOut = null;
+    setLastOut(null);
     setStatus('Translating…', 'busy');
     showTr('Translating…', 'busy');
     translate(text, m.from, m.to).then(function (out) {
       if (seq !== translateSeq) return;
       setStatus('Done', 'ok');
       showTr(out);
-      lastOut = { text: out, lang: m.to === 'es' ? 'es-MX' : 'en-US' };
+      setLastOut({ text: out, lang: m.to === 'es' ? 'es-MX' : 'en-US' });
       showOrig(key, text);
+      kbTip(false);
       clearInputAfterSuccess(text);
     }, function () {
       if (seq !== translateSeq) return;
@@ -145,7 +164,7 @@
     cancelPause();
     if (!mode) return;
     var text = cleanText();
-    if (!text) { translateSeq++; lastDone = null; lastOut = null; showOrig(mode, ''); setStatus('Ready', ''); showTr(MODES[mode].prompt, 'hint'); return; }
+    if (!text) { translateSeq++; lastDone = null; setLastOut(null); showOrig(mode, ''); setStatus('Ready', ''); showTr(MODES[mode].prompt, 'hint'); return; }
     if (!force && lastDone && lastDone.mode === mode && lastDone.text === text) return;
     if (force && lastDone && lastDone.mode === mode && lastDone.text === text && statusEl.className === 'ok') return;
     doTranslate(mode, text);
@@ -159,7 +178,7 @@
       go(false); return;
     }
     translateSeq++;                              // an older translation must not overwrite newer typing
-    setStatus('Typing… (translates after a ' + (PAUSE_MS / 1000) + ' second pause)', 'live');
+    setStatus('Typing… translates after a ' + (PAUSE_MS / 1000) + ' second pause', 'live');
     pauseTimer = setTimeout(function () { pauseTimer = null; go(false); }, PAUSE_MS);
   }
 
@@ -170,12 +189,12 @@
     abortListen();                 // a mode switch discards any live recognition (no translate)
     if (!same) {
       mode = key;
-      translateSeq++; lastDone = null; lastOut = null; stopSpeaking(); showOrig(key, '');
+      translateSeq++; lastDone = null; setLastOut(null); stopSpeaking(); showOrig(key, '');
       inputEl.value = '';
       showTr(m.prompt, 'hint');
     } else if (cleanText()) {
       // tapping the active button again starts a fresh phrase
-      translateSeq++; lastDone = null; lastOut = null; stopSpeaking(); showOrig(key, '');
+      translateSeq++; lastDone = null; setLastOut(null); stopSpeaking(); showOrig(key, '');
       inputEl.value = '';
       showTr(m.prompt, 'hint');
     }
@@ -191,6 +210,7 @@
     trEl.style.whiteSpace = 'pre-line';
     inputEl.disabled = false;      // enabled in the same tick, right before focus()
     micBtn.disabled = false; micBtn.textContent = m.micLabel; micHintEl.textContent = '';
+    if (key === 's2e') kbTipOnce(); else kbTip(false);
     setStatus('Ready – type, or tap the keyboard mic', '');
     // focus synchronously inside the tap handler so iOS opens the keyboard
     try { inputEl.focus({ preventScroll: true }); } catch (e) { try { inputEl.focus(); } catch (e2) {} }
@@ -253,7 +273,7 @@
   }
   function setTtsBtn(on) {
     ttsBtn.classList.toggle('on', on);
-    ttsBtn.textContent = on ? 'Stop' : 'Text to Speech';
+    ttsBtn.textContent = on ? '■ Stop' : '🔊 Speak';
   }
   function stopSpeaking() {
     speakToken++;
@@ -305,7 +325,7 @@
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isStandalone = !!navigator.standalone ||
               (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  var IOS_HINT = 'Speech can be unreliable in the home-screen app. Try Safari, or use the keyboard mic.';
+  var IOS_HINT = 'Speech is unreliable in the home-screen app. Try Safari or the keyboard mic.';
   var T_START_WAIT = 15000;  // mic never started (permission prompt can take a while)
   var T_NO_SPEECH  = 8000;   // started, but nothing heard
   var T_STALL      = 4000;   // got interim text, but no more results and no onend
@@ -324,7 +344,7 @@
   }
   function setMicUi(on) {
     micBtn.classList.toggle('on', on);
-    micBtn.textContent = on ? '■ Stop' : (mode ? MODES[mode].micLabel : '🎤 Listen / Escuchar');
+    micBtn.textContent = on ? '■ Stop' : (mode ? MODES[mode].micLabel : '🎤 Listen');
     inputEl.readOnly = on;      // typing is paused while the recognizer owns the box
   }
   function maybeIosHint() { micHintEl.textContent = (isIOS && isStandalone) ? IOS_HINT : ''; }
@@ -356,8 +376,9 @@
       return;
     }
     inputEl.value = '';
-    lastOut = null; lastDone = null; showOrig(s.mode, '');
+    setLastOut(null); lastDone = null; showOrig(s.mode, '');
     maybeIosHint();
+    if (s.mode === 's2e') kbTip(true);
     if (opts.error) {
       setStatus(opts.status || 'Problem', 'err');
       showError(opts.error);
@@ -385,7 +406,7 @@
       return;
     }
     cancelPause(); stopSpeaking();
-    translateSeq++; lastDone = null; lastOut = null;   // cancel any in-flight translation
+    translateSeq++; lastDone = null; setLastOut(null);   // cancel any in-flight translation
     micHintEl.textContent = '';
     showOrig(mode, '');
     inputEl.value = '';
@@ -434,7 +455,7 @@
       if (!mine()) return;
       var e = ev && ev.error;
       if (e === 'no-speech') { finishListen(s); return; }
-      if (e === 'aborted') { finishListen(s, { error: 'Listening was interrupted. Tap 🎤 and try again.', status: 'Interrupted' }); return; }
+      if (e === 'aborted') { finishListen(s, { error: 'Listening was interrupted. Tap Listen and try again.', status: 'Interrupted' }); return; }
       if (e === 'language-not-supported' && s.recIndex < m.rec.length - 1) {
         s.recIndex++;                    // bounded fallback: each locale tried at most once, no loop
         detach(s);
@@ -456,13 +477,13 @@
         msg = 'This phone does not support that language for speech. Use the keyboard mic instead.';
       } else {
         st = 'Speech error';
-        msg = 'Speech error (' + e + '). Tap 🎤 and try again, or use the keyboard mic.';
+        msg = 'Speech error (' + e + '). Tap Listen again, or use the keyboard mic.';
       }
       finishListen(s, { error: msg, status: st });
     };
     r.onend = function () { if (mine()) finishListen(s); };
     arm(s, T_START_WAIT, function () {
-      finishListen(s, { error: 'The microphone did not start. Check permission and tap 🎤 to try again.', status: 'Mic did not start' });
+      finishListen(s, { error: 'The microphone did not start. Check permission and tap Listen again.', status: 'Mic did not start' });
     });
     try { r.start(); }
     catch (e) { finishListen(s, { error: 'Could not start the microphone. Try again.', status: 'Mic problem' }); }
