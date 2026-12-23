@@ -1,0 +1,1095 @@
+{
+  "version": 1,
+  "description": "Spanslator maintenance phrasebook and plant glossary. Edit entries directly; no serial numbers or confidential details.",
+  "categories": [
+    {
+      "id": "safety",
+      "en": "Safety & LOTO",
+      "es": "Seguridad y LOTO"
+    },
+    {
+      "id": "hydraulics",
+      "en": "Hydraulics & Air",
+      "es": "Hidráulica y Aire"
+    },
+    {
+      "id": "bearings",
+      "en": "Motors & Drives",
+      "es": "Motores y Transmisión"
+    },
+    {
+      "id": "sanitation",
+      "en": "Sanitation & CIP",
+      "es": "Sanitización y CIP"
+    },
+    {
+      "id": "packaging",
+      "en": "Equipment & Lines",
+      "es": "Equipo y Líneas"
+    },
+    {
+      "id": "floor",
+      "en": "Floor & Repairs",
+      "es": "Piso y Diagnóstico"
+    }
+  ],
+  "entries": [
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "lockout/tagout",
+      "es": "bloqueo y etiquetado (LOTO)",
+      "id": "safety-001"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Lock out power and air.",
+      "es": "Bloquee la corriente y el aire.",
+      "id": "safety-002"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Lock out and tag out the machine before working on it.",
+      "es": "Bloquee y etiquete la máquina antes de trabajar en ella.",
+      "id": "safety-003"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Verify zero energy before opening the guard.",
+      "es": "Verifique energía cero antes de abrir la guarda.",
+      "id": "safety-004"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "SAFETY: head is hot and air-driven. Lock out power and air and let it cool before ribbon or type changes.",
+      "es": "SEGURIDAD: el cabezal está caliente y funciona con aire. Bloquee la corriente y el aire y déjelo enfriar antes de cambiar cinta o tipos.",
+      "id": "safety-005"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Green = ON, Red = OFF.",
+      "es": "Verde = ENCENDIDO, Rojo = APAGADO.",
+      "id": "safety-006"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Hit the emergency stop!",
+      "es": "¡Presione el paro de emergencia!",
+      "id": "safety-007"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Do not turn this machine on while maintenance is working.",
+      "es": "No encienda esta máquina mientras mantenimiento está trabajando.",
+      "id": "safety-008"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Leaking oil. Needs to be isolated and repaired.",
+      "es": "Tiene fuga de aceite. Hay que aislarla y repararla.",
+      "id": "safety-009"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Hot oil hazard — let the heater cool down first.",
+      "es": "Peligro de aceite caliente — deje que el calentador se enfríe primero.",
+      "id": "safety-010"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Bleed all air pressure before disconnecting hoses.",
+      "es": "Purgue toda la presión de aire antes de desconectar mangueras.",
+      "id": "safety-011"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Watch out for pinch points.",
+      "es": "Cuidado con los puntos de pellizco.",
+      "id": "safety-012"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Put the safety guard back on before running.",
+      "es": "Vuelva a colocar la guarda de seguridad antes de arrancar.",
+      "id": "safety-013"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Wear safety glasses and gloves.",
+      "es": "Use lentes de seguridad y guantes.",
+      "id": "safety-014"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Turn off the main disconnect switch.",
+      "es": "Apague el interruptor principal de desconexión.",
+      "id": "safety-015"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Keep hands clear of moving parts.",
+      "es": "Mantenga las manos alejadas de las piezas en movimiento.",
+      "id": "safety-016"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Wet floor — slip hazard.",
+      "es": "Piso mojado — peligro de resbalón.",
+      "id": "safety-017"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "emergency stop",
+      "es": "paro de emergencia",
+      "id": "safety-018"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "safety interlock",
+      "es": "enclavamiento de seguridad",
+      "id": "safety-019"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "disconnect switch",
+      "es": "interruptor de desconexión",
+      "id": "safety-020"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "pinch point",
+      "es": "punto de pellizco",
+      "id": "safety-021"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "equipment",
+      "en": "VEVOR MK-16 Manual Hydraulic Hose Crimper",
+      "es": "Engarzadora hidráulica manual de mangueras VEVOR MK-16",
+      "id": "hydraulics-022"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "equipment",
+      "en": "MechMaxx 20 HP Screw Air Compressor",
+      "es": "Compresor de aire de tornillo MechMaxx de 20 HP",
+      "id": "hydraulics-023"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "equipment",
+      "en": "Chart UltraDoser 150S liquid nitrogen doser",
+      "es": "Dosificador de nitrógeno líquido Chart UltraDoser 150S",
+      "id": "hydraulics-024"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "crimp die",
+      "es": "dado de engarzado",
+      "id": "hydraulics-025"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "micrometer",
+      "es": "micrómetro",
+      "id": "hydraulics-026"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "plunger seal",
+      "es": "sello del émbolo",
+      "id": "hydraulics-027"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "ceramic plunger",
+      "es": "émbolo de cerámica",
+      "id": "hydraulics-028"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "piston rod housing",
+      "es": "carcasa del vástago del pistón",
+      "id": "hydraulics-029"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "JIC fittings",
+      "es": "conexiones JIC",
+      "id": "hydraulics-030"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "hydraulic oil",
+      "es": "aceite hidráulico",
+      "id": "hydraulics-031"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "pressure gauge",
+      "es": "manómetro",
+      "id": "hydraulics-032"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "air regulator",
+      "es": "regulador de aire",
+      "id": "hydraulics-033"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "solenoid valve",
+      "es": "válvula solenoide",
+      "id": "hydraulics-034"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "air cylinder",
+      "es": "cilindro neumático",
+      "id": "hydraulics-035"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "O-ring",
+      "es": "empaque tóricos / O-ring",
+      "id": "hydraulics-036"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "oil-gas separator tank",
+      "es": "tanque separador de aceite y aire",
+      "id": "hydraulics-037"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "over or under crimp",
+      "es": "engarzado de más o de menos",
+      "id": "hydraulics-038"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "CHECK NEXT DIE SIZE",
+      "es": "REVISAR SIGUIENTE MEDIDA DE DADO",
+      "id": "hydraulics-039"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Leaking plunger seal.",
+      "es": "Tiene fuga en el sello del émbolo.",
+      "id": "hydraulics-040"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Air purge / air lock: pressure won't build.",
+      "es": "Purga de aire / bolsa de aire: no levanta presión.",
+      "id": "hydraulics-041"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Machine blew out the piston rod housing away from the unit.",
+      "es": "La máquina expulsó la carcasa del vástago del pistón.",
+      "id": "hydraulics-042"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Replace all heater hoses with JIC fittings and hoses.",
+      "es": "Reemplazar todas las mangueras del calentador por mangueras y conexiones JIC.",
+      "id": "hydraulics-043"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Check and drain condensate from the compressor tank first.",
+      "es": "Revise y drene el condensado del tanque del compresor primero.",
+      "id": "hydraulics-044"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Check the air pressure — it should be between 80 and 115 PSI.",
+      "es": "Revise la presión de aire — debe estar entre 80 y 115 PSI.",
+      "id": "hydraulics-045"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "There is an air leak at the fitting.",
+      "es": "Hay una fuga de aire en la conexión.",
+      "id": "hydraulics-046"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Close the air supply valve.",
+      "es": "Cierre la válvula de suministro de aire.",
+      "id": "hydraulics-047"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "belt drive motor",
+      "es": "motor con transmisión por banda",
+      "id": "bearings-048"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "inline gearbox",
+      "es": "reductor en línea",
+      "id": "bearings-049"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "worm gearbox",
+      "es": "reductor sinfín",
+      "id": "bearings-050"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "drive chain",
+      "es": "cadena de transmisión",
+      "id": "bearings-051"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "bearing block",
+      "es": "chumacera / bloque de rodamiento",
+      "id": "bearings-052"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "pusher arm springs",
+      "es": "resortes del brazo empujador",
+      "id": "bearings-053"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "VFD",
+      "es": "variador de frecuencia (VFD)",
+      "id": "bearings-054"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "gearmotor",
+      "es": "motorreductor",
+      "id": "bearings-055"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "sprocket",
+      "es": "catarina / piñón",
+      "id": "bearings-056"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "shaft coupling",
+      "es": "cople de flecha",
+      "id": "bearings-057"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "drive belt",
+      "es": "banda de transmisión",
+      "id": "bearings-058"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "clamp meter",
+      "es": "amperímetro de gancho",
+      "id": "bearings-059"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "step-up transformer",
+      "es": "transformador elevador",
+      "id": "bearings-060"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "thermal overload",
+      "es": "sobrecarga térmica",
+      "id": "bearings-061"
+    },
+    {
+      "cat": "bearings",
+      "type": "equipment",
+      "en": "Kettle Mixer (WEG W21 motor)",
+      "es": "Mezclador de marmita (motor WEG W21)",
+      "id": "bearings-062"
+    },
+    {
+      "cat": "bearings",
+      "type": "equipment",
+      "en": "Pump (SEW gearmotor drive)",
+      "es": "Bomba (motorreductor SEW)",
+      "id": "bearings-063"
+    },
+    {
+      "cat": "bearings",
+      "type": "equipment",
+      "en": "Filler output chain drive controller",
+      "es": "Controlador de cadena de salida de la llenadora",
+      "id": "bearings-064"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "The shorter spring has more tension.",
+      "es": "El resorte más corto tiene más tensión.",
+      "id": "bearings-065"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Hook up to fried VFD for pump and test.",
+      "es": "Conectar al variador de frecuencia dañado de la bomba y probar.",
+      "id": "bearings-066"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "The bearing is making noise and running hot.",
+      "es": "El rodamiento hace ruido y se está calentando.",
+      "id": "bearings-067"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Check the belt tension and alignment.",
+      "es": "Revise la tensión y alineación de la banda.",
+      "id": "bearings-068"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "The motor tripped on overload.",
+      "es": "El motor se disparó por sobrecarga.",
+      "id": "bearings-069"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Tighten the drive chain.",
+      "es": "Tense la cadena de transmisión.",
+      "id": "bearings-070"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Check the amperage with a clamp meter.",
+      "es": "Mida el amperaje con un amperímetro de gancho.",
+      "id": "bearings-071"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Grease the bearing blocks.",
+      "es": "Engrase las chumaceras.",
+      "id": "bearings-072"
+    },
+    {
+      "cat": "sanitation",
+      "type": "equipment",
+      "en": "CIP trolley",
+      "es": "carro de limpieza CIP",
+      "id": "sanitation-073"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "washdown",
+      "es": "lavado a presión / limpieza de línea",
+      "id": "sanitation-074"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "food-grade grease",
+      "es": "grasa grado alimenticio",
+      "id": "sanitation-075"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "tri-clamp",
+      "es": "abrazadera sanitaria (tri-clamp)",
+      "id": "sanitation-076"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "sanitary gasket",
+      "es": "empaque sanitario",
+      "id": "sanitation-077"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "water dam",
+      "es": "barrera de agua / dique de agua",
+      "id": "sanitation-078"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "allergen changeover",
+      "es": "cambio de producto con alérgenos",
+      "id": "sanitation-079"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Do not spray water directly on the control panel or motors.",
+      "es": "No rocíe agua directamente sobre el tablero de control ni los motores.",
+      "id": "sanitation-080"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Cover the electrical boxes before washdown.",
+      "es": "Cubra las cajas eléctricas antes del lavado.",
+      "id": "sanitation-081"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Use only food-grade lubricant on this machine.",
+      "es": "Use solo lubricante grado alimenticio en esta máquina.",
+      "id": "sanitation-082"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Disassemble the pump head for sanitation.",
+      "es": "Desarme el cabezal de la bomba para sanitización.",
+      "id": "sanitation-083"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Make sure all parts are dry before reassembly.",
+      "es": "Asegúrese de que todas las piezas estén secas antes de volver a armar.",
+      "id": "sanitation-084"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Install the sanitary gasket and tighten the tri-clamp.",
+      "es": "Coloque el empaque sanitario y apriete la abrazadera tri-clamp.",
+      "id": "sanitation-085"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Is sanitation finished with this line?",
+      "es": "¿Ya terminó sanitización con esta línea?",
+      "id": "sanitation-086"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Flush the line with hot water and sanitizer.",
+      "es": "Enjuague la línea con agua caliente y sanitizante.",
+      "id": "sanitation-087"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Gummy Depositor (PJ Bold E1006)",
+      "es": "Depositadora de gomitas (PJ Bold E1006)",
+      "id": "packaging-088"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Gummy Depositor Line (SaintyCo G-150)",
+      "es": "Línea depositadora de gomitas (SaintyCo G-150)",
+      "id": "packaging-089"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "SaintyCo G-80 gummy depositing/cooling line",
+      "es": "Línea de depositado y enfriamiento de gomitas (SaintyCo G-80)",
+      "id": "packaging-090"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Cooling Tunnel (GAMI TR300S)",
+      "es": "Túnel de enfriamiento (GAMI TR300S)",
+      "id": "packaging-091"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Homogenizer (GEA PandaPLUS 2000)",
+      "es": "Homogeneizador (GEA PandaPLUS 2000)",
+      "id": "packaging-092"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Microfluidizer (Microfluidics M-110EH)",
+      "es": "Microfluidizador (Microfluidics M-110EH)",
+      "id": "packaging-093"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "High-Shear Mixer (Ross HSM-100LSKI)",
+      "es": "Mezclador de alto corte (Ross HSM-100LSKI)",
+      "id": "packaging-094"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Palmer 24/4 Rotary Can Filler/Seamer",
+      "es": "Llenadora/engargoladora rotativa de latas Palmer 24/4",
+      "id": "packaging-095"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "PakTech Handle Applicator (ACM002)",
+      "es": "Aplicadora de asas PakTech (ACM002)",
+      "id": "packaging-096"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "ACASI GI3300 16-Head Overflow Filler",
+      "es": "Llenadora por rebose de 16 boquillas ACASI GI3300",
+      "id": "packaging-097"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Capper (ACASI TCAP-6-VERT)",
+      "es": "Tapadora (ACASI TCAP-6-VERT)",
+      "id": "packaging-098"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Positive Displacement Pump (Waukesha U2-018)",
+      "es": "Bomba de desplazamiento positivo (Waukesha U2-018)",
+      "id": "packaging-099"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Gear Pump (Dayton)",
+      "es": "Bomba de engranes (Dayton)",
+      "id": "packaging-100"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Bagger (Hongda HA-210NG)",
+      "es": "Embolsadora (Hongda HA-210NG)",
+      "id": "packaging-101"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Bagger (SaintyCo Ultra-8)",
+      "es": "Embolsadora (SaintyCo Ultra-8)",
+      "id": "packaging-102"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Flow Wrapper (LOM LM-FO720)",
+      "es": "Envolvedora horizontal (LOM LM-FO720)",
+      "id": "packaging-103"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Checkweigher (Thermo Ramsey VersaWeigh 300)",
+      "es": "Verificadora de peso (Thermo Ramsey VersaWeigh 300)",
+      "id": "packaging-104"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Metal Detector (Thermo Sentinel 3000)",
+      "es": "Detector de metales (Thermo Sentinel 3000)",
+      "id": "packaging-105"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Hot Oil Heater (Labfirst UC-200)",
+      "es": "Calentador de aceite térmico (Labfirst UC-200)",
+      "id": "packaging-106"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Hot Oil Heater / TCU (Mokon H42118Z6)",
+      "es": "Calentador de aceite térmico / TCU (Mokon H42118Z6)",
+      "id": "packaging-107"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Recirculating Chiller (Across C30)",
+      "es": "Enfriador recirculante (Across C30)",
+      "id": "packaging-108"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Low-Temp Chiller (Keda DLSB 50L)",
+      "es": "Enfriador de baja temperatura (Keda DLSB 50L)",
+      "id": "packaging-109"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Rotary Tablet Press (LFA RTP118)",
+      "es": "Tableteadora rotativa (LFA RTP118)",
+      "id": "packaging-110"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Stick Pack Machine (CapsulCN DXD-80)",
+      "es": "Envasadora de sobres stick pack (CapsulCN DXD-80)",
+      "id": "packaging-111"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Spray Dryer (Envirostar ES 500)",
+      "es": "Secador por aspersión (Envirostar ES 500)",
+      "id": "packaging-112"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Powder Mixer (VH-100)",
+      "es": "Mezcladora de polvos (VH-100)",
+      "id": "packaging-113"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Dust Collector (Grizzly G0944HEP)",
+      "es": "Colector de polvo (Grizzly G0944HEP)",
+      "id": "packaging-114"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Inkjet Date Coder (Hongda S6610)",
+      "es": "Codificador de fecha de inyección de tinta (Hongda S6610)",
+      "id": "packaging-115"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Fiber Laser Marker (Can Line Coder)",
+      "es": "Marcador láser de fibra (codificador de línea de latas)",
+      "id": "packaging-116"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "UV Laser Marker (Justscan JT-10C)",
+      "es": "Marcador láser UV (Justscan JT-10C)",
+      "id": "packaging-117"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "SaintyCo 200L Storage Tank",
+      "es": "Tanque de almacenamiento SaintyCo de 200 L",
+      "id": "packaging-118"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Incline conveyor",
+      "es": "Banda transportadora inclinada",
+      "id": "packaging-119"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Check and adjust seamer.",
+      "es": "Revisar y ajustar la engargoladora.",
+      "id": "packaging-120"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Dial in PakTech.",
+      "es": "Ajustar fino la aplicadora PakTech.",
+      "id": "packaging-121"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Cans falling over and spilling at filler heads.",
+      "es": "Las latas se están cayendo y derramando en las boquillas de llenado.",
+      "id": "packaging-122"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "PakTech jamming and can breakage with 12 oz sleek cans.",
+      "es": "La PakTech se atasca y aplasta las latas delgadas de 12 oz.",
+      "id": "packaging-123"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Gummies hanging up at the chain-drive-to-rails transition.",
+      "es": "Las gomitas se atoran en la transición de la cadena motriz a los rieles.",
+      "id": "packaging-124"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "The cooling tunnel will not move the belt while loaded with gummy trays.",
+      "es": "El túnel de enfriamiento no mueve la banda cuando está cargado con charolas de gomitas.",
+      "id": "packaging-125"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Loader A continuous feeding timeout.",
+      "es": "Tiempo de espera agotado en alimentación continua del cargador A.",
+      "id": "packaging-126"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Faint print: usually longer warm-up (15-20 min), more print pressure, or less ribbon tension.",
+      "es": "Impresión tenue: normalmente requiere más calentamiento (15-20 min), más presión de impresión o menos tensión de la cinta.",
+      "id": "packaging-127"
+    },
+    {
+      "cat": "packaging",
+      "type": "phrase",
+      "en": "Rough/ink side of ribbon faces the bag.",
+      "es": "El lado áspero/con tinta de la cinta va hacia la bolsa.",
+      "id": "packaging-128"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "work order",
+      "es": "orden de trabajo",
+      "id": "floor-129"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "important notes",
+      "es": "notas importantes",
+      "id": "floor-130"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "Waiting on Parts",
+      "es": "Esperando refacciones",
+      "id": "floor-131"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "dial it in",
+      "es": "ajustarlo fino / dejarlo a punto",
+      "id": "floor-132"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "back up",
+      "es": "de vuelta en operación / ya quedó",
+      "id": "floor-133"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "running",
+      "es": "en marcha / trabajando",
+      "id": "floor-134"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "The machine is back up and running.",
+      "es": "La máquina ya quedó y está trabajando.",
+      "id": "floor-135"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "We are waiting on parts for this machine.",
+      "es": "Estamos esperando refacciones para esta máquina.",
+      "id": "floor-136"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "I need to dial it in before full production.",
+      "es": "Necesito ajustarlo fino antes de correr producción completa.",
+      "id": "floor-137"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Control panel Conveyor Belt ON/OFF switch is missing.",
+      "es": "Falta el interruptor de ENCENDIDO/APAGADO de la banda en el tablero de control.",
+      "id": "floor-138"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Brand new pump showed up with what appeared to be damage.",
+      "es": "La bomba nueva llegó con lo que parece ser daño.",
+      "id": "floor-139"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Please put in a work order for this issue.",
+      "es": "Por favor levante una orden de trabajo para esta falla.",
+      "id": "floor-140"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Show me what happened before it stopped.",
+      "es": "Muéstreme qué pasó antes de que se detuviera.",
+      "id": "floor-141"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Run it slow so I can watch it.",
+      "es": "Córrala despacio para poder verla.",
+      "id": "floor-142"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Stop the line for five minutes.",
+      "es": "Detenga la línea cinco minutos.",
+      "id": "floor-143"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Give me ten minutes to check it.",
+      "es": "Deme diez minutos para revisarla.",
+      "id": "floor-144"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Did it show an alarm on the screen?",
+      "es": "¿Mostró alguna alarma en la pantalla?",
+      "id": "floor-145"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Don't clear the alarm — let me take a photo first.",
+      "es": "No borre la alarma — déjeme tomar una foto primero.",
+      "id": "floor-146"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Call me right away if it jams again.",
+      "es": "Llámame de inmediato si se vuelve a atascar.",
+      "id": "floor-147"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Let's do a quick test run.",
+      "es": "Hagamos una prueba rápida.",
+      "id": "floor-148"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "It needs a new seal — it will be down until tomorrow.",
+      "es": "Necesita un sello nuevo — estará parada hasta mañana.",
+      "id": "floor-149"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Can you hold this while I tighten the bolt?",
+      "es": "¿Puedes sostener esto mientras aprieto el tornillo?",
+      "id": "floor-150"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Good to run — let me know if anything sounds off.",
+      "es": "Lista para correr — avísame si algo suena raro.",
+      "id": "floor-151"
+    }
+  ]
+}

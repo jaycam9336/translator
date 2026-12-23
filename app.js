@@ -120,15 +120,113 @@
     return next();
   }
 
+  /* ---------- Plant glossary (offline exact match + term consistency) ---------- */
+  var glossary = { categories: [], entries: [] };
+  var glossaryExactEn = Object.create(null);
+  var glossaryExactEs = Object.create(null);
+  var glossaryTermsEn = [];
+  var glossaryTermsEs = [];
+  var glossaryReady = null;
+
+  function normKey(str) {
+    return String(str || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[¿¡.,!?;:"'()]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function escapeRe(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function indexGlossary(data) {
+    glossary = data && Array.isArray(data.entries) ? data : { categories: [], entries: [] };
+    glossaryExactEn = Object.create(null);
+    glossaryExactEs = Object.create(null);
+    glossaryTermsEn = [];
+    glossaryTermsEs = [];
+    for (var i = 0; i < glossary.entries.length; i++) {
+      var e = glossary.entries[i];
+      if (!e || !e.en || !e.es) continue;
+      var ke = normKey(e.en), ks = normKey(e.es);
+      if (ke && !glossaryExactEn[ke]) glossaryExactEn[ke] = e;
+      if (ks && !glossaryExactEs[ks]) glossaryExactEs[ks] = e;
+      if (e.type === 'term' || e.type === 'equipment') {
+        if (e.en.length >= 4) glossaryTermsEn.push({ src: e.en, dst: e.es, re: new RegExp('\\b' + escapeRe(e.en) + '\\b', 'i') });
+        if (e.es.length >= 4) glossaryTermsEs.push({ src: e.es, dst: e.en, re: new RegExp('\\b' + escapeRe(e.es) + '\\b', 'i') });
+      }
+    }
+    glossaryTermsEn.sort(function (a, b) { return b.src.length - a.src.length; });
+    glossaryTermsEs.sort(function (a, b) { return b.src.length - a.src.length; });
+  }
+
+  function loadGlossary() {
+    if (glossaryReady) return glossaryReady;
+    try {
+      glossaryReady = Promise.resolve(fetch('./glossary.json')).then(function (r) {
+        if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : 0));
+        return r.json();
+      }).then(function (d) {
+        indexGlossary(d);
+        return glossary;
+      }).catch(function () { return glossary; });
+    } catch (e) {
+      glossaryReady = Promise.resolve(glossary);
+    }
+    return glossaryReady;
+  }
+  loadGlossary();
+
+  function glossaryLookupExact(text, from, to) {
+    var k = normKey(text);
+    if (!k) return null;
+    var e = from === 'en' ? glossaryExactEn[k] : glossaryExactEs[k];
+    if (!e) return null;
+    return to === 'es' ? e.es : e.en;
+  }
+
+  // Translate with glossary consistency:
+  // 1) Exact match in glossary.json -> instant, offline, verified plant wording.
+  // 2) Longer sentences containing plant terms/equipment -> protect terms with numeric tokens
+  //    during machine translation and re-insert the verified target terms; fall back cleanly
+  //    to plain translation if the provider alters any token.
+  function translateWithGlossary(text, from, to) {
+    var exact = glossaryLookupExact(text, from, to);
+    if (exact) return Promise.resolve({ out: exact, source: 'glossary' });
+
+    var list = from === 'en' ? glossaryTermsEn : glossaryTermsEs;
+    var masked = text, subs = [];
+    for (var i = 0; i < list.length && subs.length < 6; i++) {
+      var item = list[i];
+      if (item.re.test(masked)) {
+        var tok = '[' + (900 + subs.length) + ']';
+        masked = masked.replace(item.re, tok);
+        subs.push({ tok: tok, dst: item.dst });
+      }
+    }
+    if (!subs.length) {
+      return translate(text, from, to).then(function (out) { return { out: out, source: 'online' }; });
+    }
+    return translate(masked, from, to).then(function (out) {
+      for (var j = 0; j < subs.length; j++) {
+        if (out.indexOf(subs[j].tok) === -1) {
+          return translate(text, from, to).then(function (plain) { return { out: plain, source: 'online' }; });
+        }
+      }
+      for (var k = 0; k < subs.length; k++) {
+        out = out.split(subs[k].tok).join(subs[k].dst);
+      }
+      return { out: out, source: 'glossary-terms' };
+    });
+  }
+
   function doTranslate(key, text) {
     var m = MODES[key], seq = ++translateSeq;
     lastDone = { mode: key, text: text };
     setLastOut(null);
     setStatus('Translating…', 'busy');
     showTr('Translating…', 'busy');
-    translate(text, m.from, m.to).then(function (out) {
+    translateWithGlossary(text, m.from, m.to).then(function (res) {
       if (seq !== translateSeq) return;
-      setStatus('Done', 'ok');
+      var out = res.out;
+      setStatus(res.source === 'online' ? 'Done' : 'Done · Glossary', 'ok');
       showTr(out);
       setLastOut({ text: out, lang: m.to === 'es' ? 'es-MX' : 'en-US' });
       showOrig(key, text);
@@ -314,6 +412,275 @@
   ttsBtn.addEventListener('click', onTts);
   if (!canSpeak) { ttsBtn.classList.add('na'); }
   window.addEventListener('pagehide', function () { if (canSpeak) { try { synth.cancel(); } catch (e) {} } });
+
+  function speakDirect(text, lang) {
+    if (!canSpeak) { setStatus('Speech playback is not supported on this browser.', 'err'); return false; }
+    if (!text) return false;
+    if (session) abortListen();
+    stopSpeaking();
+    var u = new window.SpeechSynthesisUtterance(text);
+    var v = pickVoice(lang);
+    u.lang = v ? v.lang : lang;
+    if (v) u.voice = v;
+    u.rate = 0.95;
+    try { synth.speak(u); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- Maintenance Phrasebook & Glossary sheet ---------- */
+  var openPhrasesBtn = $('openPhrases'), closePhrasesBtn = $('closePhrases'),
+      phraseSheet = $('phraseSheet'), phraseSearch = $('phraseSearch'),
+      catBar = $('catBar'), phraseMeta = $('phraseMeta'), phraseList = $('phraseList');
+  var activeCat = 'all';
+
+  function renderCats() {
+    catBar.textContent = '';
+    var all = [{ id: 'all', en: 'All' }].concat(glossary.categories || []);
+    for (var i = 0; i < all.length; i++) {
+      (function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.className = activeCat === c.id ? 'on' : '';
+        b.textContent = c.en;
+        b.addEventListener('click', function () { activeCat = c.id; renderCats(); renderPhrases(); });
+        catBar.appendChild(b);
+      })(all[i]);
+    }
+  }
+
+  function catName(id) {
+    var cs = glossary.categories || [];
+    for (var i = 0; i < cs.length; i++) { if (cs[i].id === id) return cs[i].en; }
+    return id;
+  }
+
+  function usePhraseInHero(entry) {
+    var key = mode || 'e2s';
+    var m = MODES[key];
+    var src = key === 'e2s' ? entry.en : entry.es;
+    var dst = key === 'e2s' ? entry.es : entry.en;
+    cancelPause(); abortListen(); stopSpeaking();
+    translateSeq++;
+    if (!mode) {
+      mode = key;
+      setBtn('e2s', key === 'e2s'); setBtn('s2e', key === 's2e');
+      inputEl.disabled = false;
+      inputEl.lang = m.lang; inputEl.setAttribute('lang', m.lang);
+      inputEl.placeholder = m.ph;
+      micBtn.disabled = false; micBtn.textContent = m.micLabel;
+    }
+    inputEl.value = '';
+    setStatus('Done · Glossary', 'ok');
+    showOrig(key, src);
+    showTr(dst);
+    setLastOut({ text: dst, lang: m.to === 'es' ? 'es-MX' : 'en-US' });
+    closePhraseSheet();
+  }
+
+  function renderPhrases() {
+    var q = normKey(phraseSearch.value);
+    var entries = glossary.entries || [];
+    var hits = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (activeCat !== 'all' && e.cat !== activeCat) continue;
+      if (q && normKey(e.en).indexOf(q) === -1 && normKey(e.es).indexOf(q) === -1 && normKey(catName(e.cat)).indexOf(q) === -1) continue;
+      hits.push(e);
+    }
+    phraseMeta.textContent = hits.length + ' of ' + entries.length + ' entries · Tap a card to show big';
+    phraseList.textContent = '';
+    if (!hits.length) {
+      var emp = document.createElement('div');
+      emp.className = 'pEmpty';
+      emp.textContent = 'No matching phrases or terms.';
+      phraseList.appendChild(emp);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    for (var j = 0; j < hits.length; j++) {
+      (function (e) {
+        var card = document.createElement('div'); card.className = 'pCard';
+        var body = document.createElement('div'); body.className = 'pCardBody';
+        var en = document.createElement('div'); en.className = 'pEn'; en.textContent = e.en;
+        var es = document.createElement('div'); es.className = 'pEs'; es.textContent = e.es;
+        body.appendChild(en); body.appendChild(es);
+        body.addEventListener('click', function () { usePhraseInHero(e); });
+
+        var foot = document.createElement('div'); foot.className = 'pFoot';
+        var tag = document.createElement('span'); tag.className = 'pTag'; tag.textContent = catName(e.cat);
+        var btns = document.createElement('div'); btns.className = 'pBtns';
+        var bEn = document.createElement('button'); bEn.type = 'button'; bEn.textContent = '🔊 EN';
+        bEn.addEventListener('click', function (ev) { ev.stopPropagation(); speakDirect(e.en, 'en-US'); });
+        var bEs = document.createElement('button'); bEs.type = 'button'; bEs.textContent = '🔊 ES';
+        bEs.addEventListener('click', function (ev) { ev.stopPropagation(); speakDirect(e.es, 'es-MX'); });
+        btns.appendChild(bEn); btns.appendChild(bEs);
+        foot.appendChild(tag); foot.appendChild(btns);
+
+        card.appendChild(body); card.appendChild(foot);
+        frag.appendChild(card);
+      })(hits[j]);
+    }
+    phraseList.appendChild(frag);
+  }
+
+  function openPhraseSheet() {
+    if (session) abortListen();
+    try { inputEl.blur(); } catch (e) {}
+    phraseSheet.classList.add('open');
+    phraseSheet.setAttribute('aria-hidden', 'false');
+    loadGlossary().then(function () { renderCats(); renderPhrases(); });
+  }
+  function closePhraseSheet() {
+    phraseSheet.classList.remove('open');
+    phraseSheet.setAttribute('aria-hidden', 'true');
+  }
+  openPhrasesBtn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  openPhrasesBtn.addEventListener('click', openPhraseSheet);
+  closePhrasesBtn.addEventListener('click', closePhraseSheet);
+  phraseSearch.addEventListener('input', renderPhrases);
+
+  /* ---------- Photo Translate sheet (lazy-loaded self-hosted OCR) ---------- */
+  var openPhotoBtn = $('openPhoto'), closePhotoBtn = $('closePhoto'), photoSheet = $('photoSheet'),
+      photoE2S = $('photoE2S'), photoS2E = $('photoS2E'), photoPickBtn = $('photoPickBtn'),
+      photoFile = $('photoFile'), photoPreviewWrap = $('photoPreviewWrap'), photoPreview = $('photoPreview'),
+      ocrStatus = $('ocrStatus'), ocrProgWrap = $('ocrProgWrap'), ocrProgBar = $('ocrProgBar'),
+      ocrText = $('ocrText'), photoTranslateBtn = $('photoTranslateBtn'),
+      photoSpeakBtn = $('photoSpeakBtn'), photoBigBtn = $('photoBigBtn'), photoOut = $('photoOut');
+  var photoMode = 'e2s', photoResult = null, photoSeq = 0, ocrModPromise = null, previewUrl = null;
+
+  function loadOcrModule() {
+    if (window.SpanslatorOCR) return Promise.resolve(window.SpanslatorOCR);
+    if (ocrModPromise) return ocrModPromise;
+    ocrModPromise = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = 'ocr.js';
+      sc.async = true;
+      sc.onload = function () {
+        if (window.SpanslatorOCR) resolve(window.SpanslatorOCR);
+        else reject(new Error('OCR module failed to load'));
+      };
+      sc.onerror = function () { ocrModPromise = null; reject(new Error('Could not load OCR module')); };
+      document.head.appendChild(sc);
+    });
+    return ocrModPromise;
+  }
+
+  function setPhotoMode(key) {
+    photoMode = key;
+    photoE2S.classList.toggle('on', key === 'e2s');
+    photoS2E.classList.toggle('on', key === 's2e');
+  }
+  function setOcrStatus(text, cls, prog) {
+    ocrStatus.className = cls || '';
+    ocrStatus.textContent = text;
+    if (typeof prog === 'number') {
+      ocrProgWrap.classList.add('show');
+      ocrProgBar.style.width = Math.max(0, Math.min(100, Math.round(prog * 100))) + '%';
+    } else {
+      ocrProgWrap.classList.remove('show');
+    }
+  }
+  function setPhotoOut(text, cls) {
+    photoOut.className = cls || '';
+    photoOut.textContent = text;
+  }
+  function setPhotoResult(res) {
+    photoResult = res;
+    photoSpeakBtn.classList.toggle('idle', !res);
+    photoBigBtn.classList.toggle('idle', !res);
+  }
+
+  function runPhotoTranslate() {
+    var text = (ocrText.value || '').replace(/\r\n?/g, '\n').trim();
+    if (!text) {
+      setPhotoResult(null);
+      setPhotoOut('Take a photo or type text above first.', 'hint');
+      return;
+    }
+    var m = MODES[photoMode], seq = ++photoSeq;
+    setPhotoResult(null);
+    setPhotoOut('Translating…', 'hint');
+    translateWithGlossary(text, m.from, m.to).then(function (res) {
+      if (seq !== photoSeq) return;
+      setPhotoOut(res.out, '');
+      setPhotoResult({ mode: photoMode, src: text, out: res.out, lang: m.to === 'es' ? 'es-MX' : 'en-US' });
+      if (res.source !== 'online') setOcrStatus('Translated · Glossary applied', 'live');
+    }, function () {
+      if (seq !== photoSeq) return;
+      setPhotoOut('Could not translate. Check your internet connection and try again.', 'err');
+    });
+  }
+
+  function handlePhotoFile(file) {
+    if (!file) return;
+    if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch (e) {} }
+    previewUrl = URL.createObjectURL(file);
+    photoPreview.src = previewUrl;
+    photoPreviewWrap.classList.add('show');
+    setOcrStatus('Loading OCR…', 'live', 0.05);
+    setPhotoResult(null);
+    setPhotoOut('Reading photo…', 'hint');
+    var srcLang = MODES[photoMode].from;
+    loadOcrModule().then(function (ocr) {
+      return ocr.recognize(file, srcLang, function (msg, p) { setOcrStatus(msg, 'live', p); });
+    }).then(function (res) {
+      var text = (res && res.text || '').trim();
+      ocrText.value = text;
+      if (text) {
+        setOcrStatus('Text read — edit if needed', 'live');
+        runPhotoTranslate();
+      } else {
+        setOcrStatus('No text found — try closer, brighter lighting, or type below', 'err');
+        setPhotoOut('No readable text detected in that photo.', 'hint');
+      }
+    }, function (err) {
+      setOcrStatus('OCR error: ' + (err && err.message ? err.message : 'could not read photo'), 'err');
+      setPhotoOut('Could not read text from the photo. You can type or paste it above.', 'err');
+    });
+  }
+
+  function openPhotoSheet() {
+    if (session) abortListen();
+    try { inputEl.blur(); } catch (e) {}
+    setPhotoMode(mode || 'e2s');
+    photoSheet.classList.add('open');
+    photoSheet.setAttribute('aria-hidden', 'false');
+  }
+  function closePhotoSheet() {
+    photoSheet.classList.remove('open');
+    photoSheet.setAttribute('aria-hidden', 'true');
+  }
+
+  openPhotoBtn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  openPhotoBtn.addEventListener('click', openPhotoSheet);
+  closePhotoBtn.addEventListener('click', closePhotoSheet);
+  photoE2S.addEventListener('click', function () { setPhotoMode('e2s'); });
+  photoS2E.addEventListener('click', function () { setPhotoMode('s2e'); });
+  photoPickBtn.addEventListener('click', function () { photoFile.value = ''; photoFile.click(); });
+  photoFile.addEventListener('change', function () { if (photoFile.files && photoFile.files[0]) handlePhotoFile(photoFile.files[0]); });
+  photoTranslateBtn.addEventListener('click', runPhotoTranslate);
+  photoSpeakBtn.addEventListener('click', function () {
+    if (!photoResult) { setOcrStatus('Translate something first', 'err'); return; }
+    speakDirect(photoResult.out, photoResult.lang);
+  });
+  photoBigBtn.addEventListener('click', function () {
+    if (!photoResult) return;
+    var key = photoResult.mode, m = MODES[key];
+    if (!mode || mode !== key) {
+      mode = key;
+      setBtn('e2s', key === 'e2s'); setBtn('s2e', key === 's2e');
+      inputEl.disabled = false; inputEl.lang = m.lang; inputEl.setAttribute('lang', m.lang);
+      inputEl.placeholder = m.ph; micBtn.disabled = false; micBtn.textContent = m.micLabel;
+    }
+    setStatus('Done', 'ok');
+    showOrig(key, photoResult.src.replace(/\s+/g, ' '));
+    showTr(photoResult.out);
+    setLastOut({ text: photoResult.out, lang: photoResult.lang });
+    closePhotoSheet();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { closePhraseSheet(); closePhotoSheet(); }
+  });
 
   /* ---------- Built-in speech recognition (mic button) ---------- */
   // Fresh SpeechRecognition per tap, wrapped in a session object. Every handler checks it still
