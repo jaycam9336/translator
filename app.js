@@ -277,6 +277,7 @@
     if (cleanText() !== text) return;
     clearing = true;
     inputEl.value = '';
+    seenValue = '';
     clearing = false;
     lastDone = null;          // same phrase may be translated again
     // focus is left exactly as it is: still focused (keyboard open) after the pause path,
@@ -308,15 +309,15 @@
   function selectMode(key) {
     var m = MODES[key];
     var same = (mode === key);
-    cancelPause();
     abortListen();                 // a mode switch discards any live recognition (no translate)
-    if (!same) {
+    if (same) {
+      // Re-tapping the active mode (e.g. to bring the keyboard back) keeps whatever is typed or
+      // dictated and lets the pending 2.5 s pause translation run. It no longer erases the text.
+      if (cleanText() && !pauseTimer && !(lastDone && lastDone.mode === mode && lastDone.text === cleanText())) {
+        pauseTimer = setTimeout(function () { pauseTimer = null; go(false); }, PAUSE_MS);
+      }
+    } else {
       mode = key;
-      translateSeq++; lastDone = null; setLastOut(null); stopSpeaking(); showOrig(key, '');
-      inputEl.value = '';
-      showTr(m.prompt, 'hint');
-    } else if (cleanText()) {
-      // tapping the active button again starts a fresh phrase
       translateSeq++; lastDone = null; setLastOut(null); stopSpeaking(); showOrig(key, '');
       inputEl.value = '';
       showTr(m.prompt, 'hint');
@@ -351,6 +352,26 @@
   });
   inputEl.addEventListener('input', onInput);
   inputEl.addEventListener('compositionend', onInput);
+  // iOS keyboard dictation (and some autocorrect replacements) can update the field without an
+  // 'input' event, so the 2.5 s pause translation would never start. While the field is focused,
+  // notice value changes directly and treat them like typing.
+  var seenValue = inputEl.value, watchId = null;
+  function watchValue() {
+    if (inputEl.value !== seenValue) {
+      seenValue = inputEl.value;
+      if (!inputEl.readOnly) onInput();
+    }
+  }
+  inputEl.addEventListener('focus', function () {
+    seenValue = inputEl.value;
+    if (!watchId) watchId = setInterval(watchValue, 300);
+  });
+  inputEl.addEventListener('blur', function () {
+    watchValue();
+    if (watchId) { clearInterval(watchId); watchId = null; }
+  });
+  inputEl.addEventListener('keyup', watchValue);
+  setInterval(function () { if (document.activeElement === inputEl) watchValue(); }, 500);
   formEl.addEventListener('submit', function (ev) {
     ev.preventDefault();                         // Enter / Return ("go")
     if (!mode) return;
@@ -409,7 +430,9 @@
     if (!canSpeak) { setStatus('Speech playback is not supported on this browser.', 'err'); return; }
     if (speaking) { stopSpeaking(); setStatus('Stopped', ''); return; }   // second tap stops
     if (!lastOut || !lastOut.text) { setStatus('Nothing to read yet', 'warn'); return; }
-    try { synth.cancel(); } catch (e) {}                                   // clear anything still queued
+    var busy = false;
+    try { busy = !!(synth.speaking || synth.pending || synth.paused); } catch (e) {}
+    if (busy) { try { synth.cancel(); } catch (e) {} }                     // only cancel if something is queued
     var token = ++speakToken;
     var u = new window.SpeechSynthesisUtterance(lastOut.text);              // created inside the tap (iOS gesture rule)
     var v = pickVoice(lastOut.lang);
@@ -429,8 +452,20 @@
       setStatus('Could not play audio. Check the volume and silent switch.', 'err');
     };
     speaking = true; setTtsBtn(true); setStatus('Speaking…', 'live');
-    try { synth.speak(u); }
-    catch (e) { speaking = false; setTtsBtn(false); setStatus('Could not play audio.', 'err'); }
+    u.__started = false;
+    var origStart = u.onstart;
+    u.onstart = function (ev) { u.__started = true; origStart(ev); };
+    function say() {
+      try { synth.speak(u); try { if (synth.paused) synth.resume(); } catch (e) {} }
+      catch (e) { speaking = false; setTtsBtn(false); setStatus('Could not play audio.', 'err'); }
+    }
+    if (busy && isIOS) setTimeout(function () { if (token === speakToken) say(); }, 60); else say();
+    // iOS Safari sometimes silently drops speak(): if nothing started, retry once.
+    setTimeout(function () {
+      if (token !== speakToken || !speaking || u.__started) return;
+      try { synth.cancel(); } catch (e) {}
+      say();
+    }, 1500);
   }
   // Keep the keyboard/focus as it is: don't let the tap pull focus off the input (mouse/Android).
   ttsBtn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
