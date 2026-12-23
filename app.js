@@ -191,6 +191,31 @@
     var exact = glossaryLookupExact(text, from, to);
     if (exact) return Promise.resolve({ out: exact, source: 'glossary' });
 
+    // Multi-line text (typical OCR output): translate line by line so a line that matches a
+    // glossary phrase gets the verified plant wording (e.g. "Bloquee la corriente y el aire"
+    // -> "Lock out power and air.", which machine translation renders as "Block draft and air").
+    var lines = String(text).split('\n');
+    if (lines.filter(function (l) { return l.trim(); }).length > 1) {
+      var usedGlossary = false;
+      return lines.reduce(function (chain, line) {
+        return chain.then(function (acc) {
+          if (!line.trim()) { acc.push(line); return acc; }
+          var hit = glossaryLookupExact(line, from, to);
+          if (hit) { usedGlossary = true; acc.push(hit); return acc; }
+          return translateLine(line, from, to).then(function (r) {
+            if (r.source !== 'online') usedGlossary = true;
+            acc.push(r.out); return acc;
+          });
+        });
+      }, Promise.resolve([])).then(function (acc) {
+        return { out: acc.join('\n'), source: usedGlossary ? 'glossary-terms' : 'online' };
+      });
+    }
+    return translateLine(text, from, to);
+  }
+
+  function translateLine(text, from, to) {
+
     var list = from === 'en' ? glossaryTermsEn : glossaryTermsEs;
     var masked = text, subs = [];
     for (var i = 0; i < list.length && subs.length < 6; i++) {
@@ -882,7 +907,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
     });
