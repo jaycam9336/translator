@@ -26,10 +26,15 @@
     if (!seen) kbTip(true);
   }
 
+  var bigBtn = $('showBig');
+  var bigOpen = false;        // declared early: setLastOut() closes the overlay when the translation goes away
   function setLastOut(v) {
     lastOut = v;
     var t = document.getElementById('tts');
     if (t) t.classList.toggle('idle', !v);   // Speak looks dimmed until there is something to read
+    if (bigBtn) bigBtn.hidden = !v;          // Show Big appears only while a translation is shown
+    $('out').classList.toggle('hasBig', !!v);
+    if (!v && bigOpen) closeBigView();
   }
 
   function setBtn(key, on) {
@@ -37,7 +42,9 @@
     MODES[key].btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   function setStatus(text, cls) { statusEl.className = cls || ''; statusEl.textContent = text || ''; }
+  var lastOrigText = '';
   function showOrig(key, text) {
+    lastOrigText = text || '';
     origEl.textContent = '';
     if (!text) return;
     var b = document.createElement('b'); b.textContent = MODES[key].origLabel + ': ';
@@ -486,6 +493,61 @@
     try { synth.speak(u); return true; } catch (e) { return false; }
   }
 
+  /* ---------- Show Big overlay (full-screen, flip 180°, speak) ---------- */
+  var bigView = $('bigView'), bigStage = $('bigStage'), bigText = $('bigText'), bigWrap = $('bigTextWrap'),
+      bigOrig = $('bigOrig'), bigFlip = $('bigFlip'), bigSpeak = $('bigSpeak'), bigClose = $('bigClose');
+  var bigFlipped = false;
+
+  function fitBig() {
+    if (!bigOpen) return;
+    var lo = 20, hi = 260, best = 20;
+    var maxH = bigWrap.clientHeight - 4;
+    bigText.style.overflowWrap = 'normal';
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      bigText.style.fontSize = mid + 'px';
+      if (bigText.scrollHeight <= maxH && bigText.scrollWidth <= bigText.clientWidth + 1) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    bigText.style.fontSize = best + 'px';
+    bigText.style.overflowWrap = '';
+  }
+  function setBigFlip(on) {
+    bigFlipped = !!on;
+    bigStage.classList.toggle('flipped', bigFlipped);
+    bigFlip.classList.toggle('on', bigFlipped);
+    bigFlip.setAttribute('aria-pressed', bigFlipped ? 'true' : 'false');
+  }
+  function openBigView() {
+    if (!lastOut || !lastOut.text) return;
+    if (session) abortListen();
+    try { inputEl.blur(); } catch (e) {}
+    bigText.textContent = lastOut.text;
+    bigOrig.textContent = lastOrigText;
+    setBigFlip(false);
+    bigView.classList.add('open');
+    bigView.setAttribute('aria-hidden', 'false');
+    bigOpen = true;
+    fitBig();
+    requestAnimationFrame(fitBig);
+  }
+  function closeBigView() {
+    if (!bigView || !bigOpen) return;
+    bigOpen = false;
+    bigView.classList.remove('open');
+    bigView.setAttribute('aria-hidden', 'true');
+    setBigFlip(false);
+  }
+  bigBtn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  bigBtn.addEventListener('click', openBigView);
+  bigFlip.addEventListener('click', function () { setBigFlip(!bigFlipped); });
+  bigSpeak.addEventListener('click', onTts);          // same iOS-safe TTS as the main Speak button
+  bigClose.addEventListener('click', closeBigView);
+  bigView.addEventListener('click', function (ev) {   // tap the backdrop (outside text and buttons) closes
+    if (ev.target === bigView || ev.target === bigStage || ev.target === bigWrap) closeBigView();
+  });
+  window.addEventListener('resize', function () { if (bigOpen) fitBig(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { if (bigOpen) fitBig(); }, 250); });
+
   /* ---------- Maintenance Phrasebook & Glossary sheet ---------- */
   var openPhrasesBtn = $('openPhrases'), closePhrasesBtn = $('closePhrases'),
       phraseSheet = $('phraseSheet'), phraseSearch = $('phraseSearch'),
@@ -739,7 +801,7 @@
     closePhotoSheet();
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') { closePhraseSheet(); closePhotoSheet(); }
+    if (ev.key === 'Escape') { closePhraseSheet(); closePhotoSheet(); closeBigView(); }
   });
 
   /* ---------- Built-in speech recognition (mic button) ---------- */

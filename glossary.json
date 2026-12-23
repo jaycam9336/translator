@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "description": "Spanslator maintenance phrasebook and plant glossary. Edit entries directly; no serial numbers or confidential details.",
   "categories": [
     {
@@ -180,6 +180,104 @@
       "en": "pinch point",
       "es": "punto de pellizco",
       "id": "safety-021"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "head",
+      "es": "cabezal",
+      "id": "safety-152"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "hot head",
+      "es": "cabezal caliente",
+      "id": "safety-153"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "The head is hot.",
+      "es": "El cabezal está caliente.",
+      "id": "safety-154"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "hot surface",
+      "es": "superficie caliente",
+      "id": "safety-155"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "burn hazard",
+      "es": "riesgo de quemadura",
+      "id": "safety-156"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Do not operate.",
+      "es": "No operar.",
+      "id": "safety-157"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Maintenance working.",
+      "es": "Mantenimiento trabajando.",
+      "id": "safety-158"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Do not turn it on until I remove my lock.",
+      "es": "No la encienda hasta que quite mi candado.",
+      "id": "safety-159"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "lock",
+      "es": "candado de bloqueo",
+      "id": "safety-160"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "tag",
+      "es": "etiqueta de bloqueo",
+      "id": "safety-161"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "out of service",
+      "es": "fuera de servicio",
+      "id": "safety-162"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Do not start.",
+      "es": "No encender.",
+      "id": "safety-163"
+    },
+    {
+      "cat": "safety",
+      "type": "term",
+      "en": "moving parts",
+      "es": "partes en movimiento",
+      "id": "safety-164"
+    },
+    {
+      "cat": "safety",
+      "type": "phrase",
+      "en": "Step back while I test it.",
+      "es": "Hágase para atrás mientras la pruebo.",
+      "id": "safety-165"
     },
     {
       "cat": "hydraulics",
@@ -364,6 +462,55 @@
       "id": "hydraulics-047"
     },
     {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "crimper",
+      "es": "engarzadora",
+      "id": "hydraulics-166"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "high-pressure air",
+      "es": "aire a alta presión",
+      "id": "hydraulics-167"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "low air pressure",
+      "es": "baja presión de aire",
+      "id": "hydraulics-168"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "compressed air",
+      "es": "aire comprimido",
+      "id": "hydraulics-169"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "Purge before servicing.",
+      "es": "Purgar antes de dar servicio.",
+      "id": "hydraulics-170"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "phrase",
+      "en": "The chiller alarm is on.",
+      "es": "La alarma del enfriador está encendida.",
+      "id": "hydraulics-171"
+    },
+    {
+      "cat": "hydraulics",
+      "type": "term",
+      "en": "coolant flow",
+      "es": "flujo de refrigerante",
+      "id": "hydraulics-172"
+    },
+    {
       "cat": "bearings",
       "type": "term",
       "en": "belt drive motor",
@@ -539,6 +686,97 @@
       "id": "bearings-072"
     },
     {
+      "cat": "bearings",
+      "type": "term",
+      "en": "chiller",
+      "es": "enfriador",
+      "id": "bearings-173"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "cooling water",
+      "es": "agua de enfriamiento",
+      "id": "bearings-174"
+    },
+    {
+      "cat": "bearings",
+      "type": "phrase",
+      "en": "Cooling water on.",
+      "es": "Agua de enfriamiento encendida.",
+      "id": "bearings-175"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "rubbing noise",
+      "es": "ruido de roce",
+      "id": "bearings-176"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "grinding noise",
+      "es": "ruido de rechinido",
+      "id": "bearings-177"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "unusual noise",
+      "es": "ruido anormal",
+      "id": "bearings-178"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "overheating",
+      "es": "sobrecalentamiento",
+      "id": "bearings-179"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "VFD fault",
+      "es": "falla del variador de frecuencia (VFD)",
+      "id": "bearings-180"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "alarm fault",
+      "es": "falla de alarma",
+      "id": "bearings-181"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "circuit breaker",
+      "es": "interruptor (breaker)",
+      "id": "bearings-182"
+    },
+    {
+      "cat": "bearings",
+      "type": "term",
+      "en": "fuse",
+      "es": "fusible",
+      "id": "bearings-183"
+    },
+    {
+      "cat": "bearings",
+      "type": "equipment",
+      "en": "Laser Chiller (Coolingstyle CS-ARC-Q420)",
+      "es": "Enfriador de láser (Coolingstyle CS-ARC-Q420)",
+      "id": "bearings-184"
+    },
+    {
+      "cat": "bearings",
+      "type": "equipment",
+      "en": "VEVOR D100 VFD (pump drive)",
+      "es": "Variador de frecuencia (VFD) VEVOR D100 (accionamiento de bomba)",
+      "id": "bearings-185"
+    },
+    {
       "cat": "sanitation",
       "type": "equipment",
       "en": "CIP trolley",
@@ -642,6 +880,41 @@
       "en": "Flush the line with hot water and sanitizer.",
       "es": "Enjuague la línea con agua caliente y sanitizante.",
       "id": "sanitation-087"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "CIP / sanitation washdown in progress.",
+      "es": "Lavado y sanitización (CIP) en proceso.",
+      "id": "sanitation-186"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Needs sanitation before restart.",
+      "es": "Necesita sanitización antes de reiniciar.",
+      "id": "sanitation-187"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "sanitizer",
+      "es": "sanitizante",
+      "id": "sanitation-188"
+    },
+    {
+      "cat": "sanitation",
+      "type": "term",
+      "en": "chemicals in use",
+      "es": "químicos en uso",
+      "id": "sanitation-189"
+    },
+    {
+      "cat": "sanitation",
+      "type": "phrase",
+      "en": "Is the line clean and ready to run?",
+      "es": "¿La línea está limpia y lista para correr?",
+      "id": "sanitation-190"
     },
     {
       "cat": "packaging",
@@ -931,6 +1204,97 @@
       "id": "packaging-128"
     },
     {
+      "cat": "packaging",
+      "type": "term",
+      "en": "depositor",
+      "es": "depositadora",
+      "id": "packaging-191"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "flow wrapper",
+      "es": "envolvedora de flujo (flow wrapper)",
+      "id": "packaging-192"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "conveyor belt",
+      "es": "banda transportadora",
+      "id": "packaging-193"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "sensor",
+      "es": "sensor",
+      "id": "packaging-194"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "photoeye",
+      "es": "fotocelda",
+      "id": "packaging-195"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "hopper",
+      "es": "tolva",
+      "id": "packaging-196"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "mold tray",
+      "es": "molde / charola de moldes",
+      "id": "packaging-197"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "gummy line",
+      "es": "línea de gomitas",
+      "id": "packaging-198"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "bottling line",
+      "es": "línea de embotellado",
+      "id": "packaging-199"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "canning line",
+      "es": "línea de latas",
+      "id": "packaging-200"
+    },
+    {
+      "cat": "packaging",
+      "type": "term",
+      "en": "tablet press",
+      "es": "tableteadora",
+      "id": "packaging-201"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Iron Horse Blend Table",
+      "es": "Mesa de mezclado Iron Horse",
+      "id": "packaging-202"
+    },
+    {
+      "cat": "packaging",
+      "type": "equipment",
+      "en": "Forklift (Toyota 8BRU18)",
+      "es": "Montacargas (Toyota 8BRU18)",
+      "id": "packaging-203"
+    },
+    {
       "cat": "floor",
       "type": "term",
       "en": "work order",
@@ -1090,6 +1454,76 @@
       "en": "Good to run — let me know if anything sounds off.",
       "es": "Lista para correr — avísame si algo suena raro.",
       "id": "floor-151"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "jam",
+      "es": "atasco",
+      "id": "floor-204"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "leak",
+      "es": "fuga",
+      "id": "floor-205"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "The machine won't start.",
+      "es": "La máquina no arranca.",
+      "id": "floor-206"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "The machine is stopped.",
+      "es": "La máquina está detenida.",
+      "id": "floor-207"
+    },
+    {
+      "cat": "floor",
+      "type": "term",
+      "en": "alarm code",
+      "es": "código de alarma",
+      "id": "floor-208"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Show me where it happened.",
+      "es": "Muéstreme dónde ocurrió.",
+      "id": "floor-209"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Ready to run a test batch.",
+      "es": "Lista para correr una prueba.",
+      "id": "floor-210"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Waiting on parts — keep it off.",
+      "es": "Esperando refacciones — mantener apagada.",
+      "id": "floor-211"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Write down the alarm code or take a photo.",
+      "es": "Anote el código de alarma o tome una foto.",
+      "id": "floor-212"
+    },
+    {
+      "cat": "floor",
+      "type": "phrase",
+      "en": "Is it safe to check now?",
+      "es": "¿Es seguro revisarla ahora?",
+      "id": "floor-213"
     }
   ]
 }

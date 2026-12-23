@@ -130,6 +130,29 @@
   #photoOut{font-size:22px;font-weight:700;line-height:1.3;word-break:break-word;width:100%}
   #photoOut.hint{font-size:15px;font-weight:500;color:var(--grey)}
   #photoOut.err{font-size:15px;font-weight:500;color:#ff8a8a}
+
+  /* Show Big: compact pill in the hero tool row, only while a translation is shown */
+  #out{position:relative}
+  #showBig{position:absolute;right:14px;bottom:12px;height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(105,190,40,.6);background:rgba(0,26,53,.85);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;z-index:2}
+  #showBig[hidden]{display:none}
+  #showBig:active{background:rgba(105,190,40,.3)}
+  #out.hasBig #tr{padding-bottom:30px}   /* keep long translations clear of the Show Big pill */
+  body.kb #showBig{right:10px;bottom:8px}
+
+  /* Full-screen Show Big overlay (high contrast, arm's-length reading) */
+  #bigView{position:fixed;inset:0;z-index:50;background:#000;display:none}
+  #bigView.open{display:block}
+  #bigStage{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#002244;
+            padding:max(env(safe-area-inset-top),12px) max(env(safe-area-inset-right),16px) max(env(safe-area-inset-bottom),12px) max(env(safe-area-inset-left),16px)}
+  #bigStage.flipped{transform:rotate(180deg)}
+  #bigBar{flex:0 0 auto;display:flex;gap:8px;justify-content:center;align-items:center;padding:4px 0 8px}
+  #bigBar button{flex:1 1 0;max-width:170px;height:46px;border-radius:23px;border:2px solid #002244;background:#fff;color:#002244;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+  #bigBar button.on{background:#69BE28;border-color:#69BE28;color:#002244}
+  #bigBar #bigClose{background:#002244;color:#fff}
+  #bigTextWrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:4px 4px}
+  #bigText{font-weight:800;line-height:1.1;letter-spacing:-.5px;width:100%;white-space:pre-line;overflow-wrap:anywhere;color:#002244}
+  #bigOrig{flex:0 0 auto;text-align:center;font-size:15px;line-height:1.3;color:#475569;padding:8px 6px 4px;max-height:22%;overflow:hidden;border-top:1px solid #cbd5e1}
+  #bigOrig:empty{display:none}
 </style>
 </head>
 <body>
@@ -143,6 +166,7 @@
   </div>
   <div id="orig"></div>
   <div id="tr"><div id="trText" class="hint">Pick a direction below<br>Elija una dirección abajo</div></div>
+  <button id="showBig" type="button" aria-label="Show the translation big" hidden>⤢ Show Big</button>
 </div>
 <form id="typed" autocomplete="off" action="#">
   <input id="typedText" type="text" lang="en" disabled enterkeyhint="go" autocapitalize="sentences" autocorrect="on" autocomplete="off" spellcheck="true" placeholder="Choose E2S or S2E below" aria-label="Text to translate">
@@ -198,6 +222,17 @@
     <div id="photoOutCard"><div id="photoOut" class="hint">Translation will appear here</div></div>
   </div>
 </section>
+<div id="bigView" role="dialog" aria-modal="true" aria-label="Big translation" aria-hidden="true">
+  <div id="bigStage">
+    <div id="bigBar">
+      <button id="bigFlip" type="button" aria-pressed="false">⟲ Flip 180°</button>
+      <button id="bigSpeak" type="button">🔊 Speak</button>
+      <button id="bigClose" type="button">✕ Close</button>
+    </div>
+    <div id="bigTextWrap"><div id="bigText"></div></div>
+    <div id="bigOrig"></div>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

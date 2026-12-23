@@ -2,7 +2,7 @@
 // /draft/ only. Cache Storage is shared per origin, so this worker must never delete the live app's
 // caches: it only removes OLDER DRAFT caches, identified by the 'spanslator-draft-' prefix.
 const CACHE_PREFIX = 'spanslator-draft-';
-const CACHE = CACHE_PREFIX + 'v12';
+const CACHE = CACHE_PREFIX + 'v13';
 const SCOPE_PATH = new URL(self.registration.scope).pathname; // e.g. /draft/
 const ASSETS = ['./', './index.html', './app.js', './glossary.json', './ocr.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
